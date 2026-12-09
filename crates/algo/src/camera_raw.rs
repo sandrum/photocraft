@@ -162,14 +162,24 @@ pub fn develop(px: &mut [[f32; 4]], w: usize, h: usize, p: &CameraRaw, inputs: &
     craft_develop::camera_raw::develop(px, w, h, &to_shared(p), inputs, float);
 }
 
+/// [`develop`], asking `stop` before each stage: `false` when it ended early, with `px` part-way and not to be shown.
+pub fn develop_until(px: &mut [[f32; 4]], w: usize, h: usize, p: &CameraRaw, inputs: &DevelopInputs, float: bool, stop: &dyn Fn() -> bool) -> bool {
+    craft_develop::camera_raw::develop_until(px, w, h, &to_shared(p), inputs, float, stop)
+}
+
 /// Per-pixel stages packed for the GPU preview pass.
 pub fn per_pixel(p: &CameraRaw, inputs: &DevelopInputs, w: usize, h: usize, float: bool, points: Option<(f32, f32)>) -> Option<PerPixel> {
     craft_develop::camera_raw::per_pixel(&to_shared(p), inputs, w, h, float, points)
 }
 
-/// Whether `p` needs a spatial pass on the GPU (`Dehaze`, `Shadows`/`Highlights`, `Clarity`, `Texture`).
+/// Whether `p` needs a spatial pass on the GPU (`Dehaze`, `Shadows`/`Highlights`, `Clarity`, `Texture`, `Detail`).
 pub fn spatial(p: &CameraRaw) -> bool {
     craft_develop::camera_raw::spatial(&to_shared(p))
+}
+
+/// Whether a stage before Whites and Blacks reads neighbouring pixels (`Dehaze`, `Shadows`/`Highlights`, `Texture`, `Clarity`).
+pub fn spatial_tone(p: &CameraRaw) -> bool {
+    craft_develop::camera_raw::spatial_tone(&to_shared(p))
 }
 
 /// Image black and white points for `Whites` and `Blacks`, measured on the CPU.
