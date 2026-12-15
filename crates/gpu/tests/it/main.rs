@@ -35,6 +35,7 @@ mod advanced_blending;
 mod bounded_readback;
 mod camera_raw;
 mod device_loss;
+mod gles_shaders;
 mod lens_flare;
 mod parity;
 mod pipeline_errors;

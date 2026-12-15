@@ -36,8 +36,8 @@ pub use analysis::{CountGroup, Measurement, MeasurementScale, Note, Ruler};
 pub use blend_if::{BlendIf, BlendRange};
 pub use comps::{Artboard, ArtboardBackground, CompAppearance, CompLayerState, LayerComp};
 pub use effects::{
-    Bevel, BevelContour, BevelStyle, BevelTechnique, BevelTexture, Contour, Effect, FxCommon, FxPaint, GlobalLight, Glow, GlowSource, GlowTechnique, Gradient,
-    GradientStyle, Satin, Shadow, StrokeFx, StrokePosition,
+    Bevel, BevelContour, BevelStyle, BevelTechnique, BevelTexture, CANONICAL_KINDS, Contour, Effect, FxCommon, FxPaint, GlobalLight, Glow, GlowSource,
+    GlowTechnique, Gradient, GradientStyle, Satin, Shadow, StrokeFx, StrokePosition, sort_effects_canonical,
 };
 pub use frame::Frame;
 pub use mode::{ColorIndices, ColorTable, Duotone, DuotoneInk, StackMode};
@@ -296,7 +296,9 @@ impl LayerMask {
     }
 }
 
-/// Layer styles. Parsed PSD effect data is kept raw until the effects engine lands (M9).
+/// Layer styles. `items` is kept in Photoshop's canonical kind order ([`crate::CANONICAL_KINDS`])
+/// whatever order the effects were added in; parsed PSD effect data is additionally kept raw
+/// (`psd_raw`) for a byte-identical re-export.
 #[derive(Clone, Debug, Default, PartialEq, craft_ui_macros::PlainData)]
 pub struct Effects {
     pub enabled: bool,
@@ -499,6 +501,9 @@ pub struct TextLayer {
     pub transform: Affine,
     /// Rasterized appearance (from PSD or our text engine).
     pub cache: Option<Surface>,
+    /// Whether the cached pixels were read from a file. Older native documents have no
+    /// reliable origin for their text pixels and use `None`.
+    pub cache_from_file: Option<bool>,
     /// Data of the PSD `TySh` block. On export it replaces the `TySh` entry in
     /// [`Layer::psd_blocks`] (the text engine updates this field when it edits text).
     pub psd_raw: Option<Arc<Vec<u8>>>,
@@ -524,6 +529,7 @@ impl Default for TextLayer {
             color: Color::BLACK,
             transform: Affine::IDENTITY,
             cache: None,
+            cache_from_file: Some(false),
             psd_raw: None,
             runs: Vec::new(),
             paragraphs: Vec::new(),
@@ -558,6 +564,15 @@ impl TextLayer {
             runs.push((0, last.style.clone()));
         }
         runs.into_iter().map(|(len, style)| text::ParagraphRun { len, style }).collect()
+    }
+    /// The factor between the layer's own points and the size, leading and steps the Type
+    /// controls show: the length of the transform's vertical axis, as the reference application
+    /// reads a layer scaled 100% wide and 65% high at 65% of its size (#5858). Rotation leaves it
+    /// at 1; a degenerate transform reads 1.
+    pub fn shown_scale(&self) -> f32 {
+        let [_, _, c, d, _, _] = self.transform.m;
+        let k = c.hypot(d) as f32;
+        if k.is_finite() && k > 1e-3 { k } else { 1.0 }
     }
     /// Copies the first run's family, size and colour into the summary fields.
     pub fn sync_summary(&mut self) {
@@ -619,6 +634,8 @@ pub struct SmartObject {
     pub source: SmartSource,
     /// Optional source-pixel display preview for AI/PDF/EPS; ignored after source bytes change.
     pub vector_preview: Option<VectorPreview>,
+    /// Newly placed compressed SVGs re-render as vectors. Legacy objects keep native-size raster placement.
+    pub svgz_as_vector: bool,
     pub transform: Affine,
     pub smart_filters: Vec<SmartFilter>,
     /// Rendered appearance.
@@ -654,6 +671,7 @@ impl SmartObject {
             contents_id: SmartContentsId::fresh(),
             source,
             vector_preview: None,
+            svgz_as_vector: false,
             transform,
             smart_filters: Vec::new(),
             cache,
@@ -776,6 +794,10 @@ pub struct Layer {
     /// PSD layer id (`lyid`), kept so ids stay stable across round trips.
     /// Cleared by [`Layer::duplicate`].
     pub psd_id: Option<u32>,
+    /// The layer record's rect as read from a PSD. Export writes it again while the pixels
+    /// still fit inside it, so a resave doesn't crop margins the file stored, as Photoshop
+    /// keeps them.
+    pub psd_rect: Option<Rect>,
     /// Photoshop-rendered pixels for fill layers (see [`FillCache`]).
     pub fill_cache: Option<FillCache>,
     /// Layer › Link Layers: layers sharing a link group move together. `None` = not linked.
@@ -825,6 +847,7 @@ impl Layer {
             frame: None,
             psd_blocks: Vec::new(),
             psd_id: None,
+            psd_rect: None,
             fill_cache: None,
             link_group: None,
             excluded_channels: 0,
