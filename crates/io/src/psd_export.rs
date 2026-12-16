@@ -200,26 +200,6 @@ fn q255(v: f32) -> u8 {
     (v.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
-/// A fill's PSD block (`SoCo`, `GdFl` or `PtFl`): the preserved one is kept while it still
-/// decodes to `f`, otherwise it is replaced by a regenerated one.
-fn fill_blocks(raw: &mut Vec<([u8; 4], Vec<u8>)>, regenerated: &mut Vec<([u8; 4], Vec<u8>)>, f: &photocraft_doc::Fill) {
-    // PSD has no light flare fill: the layer is written as its rendered pixels.
-    if matches!(f, photocraft_doc::Fill::LensFlare(_)) {
-        raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
-        return;
-    }
-    let keep = raw.iter().any(|(k, d)| matches!(k, b"SoCo" | b"GdFl" | b"PtFl") && blocks::parse_fill(k, d).as_ref() == Some(f));
-    if !keep {
-        raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
-        // Photoshop pads layer-level blocks to a multiple of 4 inside the length (every
-        // one in its own files is). A fill descriptor of 2 mod 4 bytes, as a pattern
-        // name of the wrong length gives, left the record's extra data unaligned.
-        let (key, mut data) = blocks::write_fill(f);
-        data.resize(data.len().next_multiple_of(4), 0);
-        regenerated.push((key, data));
-    }
-}
-
 /// Whether a layer or mask rect is within what a PSD layer may span (the reader's limit, so a
 /// written layer reopens with its pixels).
 fn within_psd_limit(r: photocraft_geom::Rect) -> bool {
@@ -656,15 +636,61 @@ impl Ex<'_> {
                 None => raw.push((*keys[0], d.to_vec())),
             }
         };
+        // `shift`: how far the file's pattern phase lies from the layer's
+        // ([`blocks::pattern_phase_shift`], #19990). The kept block is compared as the importer
+        // reads it, with the shift taken off, so an unedited fractional phase keeps its block and
+        // the descriptor entries the writer does not know.
+        let fill_rule = |raw: &mut Vec<([u8; 4], Vec<u8>)>, regenerated: &mut Vec<([u8; 4], Vec<u8>)>, f: &photocraft_doc::Fill, shift: Option<(f32, f32)>| {
+            // PSD has no light flare fill: the layer is written as its rendered pixels.
+            if matches!(f, photocraft_doc::Fill::LensFlare(_)) {
+                raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
+                return;
+            }
+            let as_read = |k: &[u8; 4], d: &[u8]| {
+                let mut read = blocks::parse_fill(k, d)?;
+                if let Some((dx, dy)) = shift {
+                    blocks::shift_pattern_phase(&mut read, (-dx, -dy));
+                }
+                Some(read)
+            };
+            let keep = raw.iter().any(|(k, d)| matches!(k, b"SoCo" | b"GdFl" | b"PtFl") && as_read(k, d.as_slice()).as_ref() == Some(f));
+            if !keep {
+                raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
+                // Photoshop pads layer-level blocks to a multiple of 4 inside the length (every
+                // one in its own files is). A fill descriptor of 2 mod 4 bytes, as a pattern
+                // name of the wrong length gives, left the record's extra data unaligned.
+                let (key, mut data) = match shift {
+                    // The file measures the phase from the document origin, not from the corner
+                    // of the layer's hide-all mask.
+                    Some(by) => {
+                        let mut written = f.clone();
+                        blocks::shift_pattern_phase(&mut written, by);
+                        blocks::write_fill(&written)
+                    }
+                    None => blocks::write_fill(f),
+                };
+                data.resize(data.len().next_multiple_of(4), 0);
+                regenerated.push((key, data));
+            }
+        };
         match &l.content {
             LayerContent::Adjustment(a) => self.adjustment_blocks(l, a, &mut raw, &mut regenerated),
             LayerContent::Fill(f) => {
                 self.warn_unwritable_fill(l, f);
-                fill_blocks(&mut raw, &mut regenerated, f)
+                fill_rule(&mut raw, &mut regenerated, f, blocks::pattern_phase_shift(l, self.canvas))
             }
             LayerContent::Shape(sh) => {
-                if let Some(f) = &sh.fill {
-                    fill_blocks(&mut raw, &mut regenerated, f);
+                // A shape whose fill lives in `vscg` (every shape Photoshop CS6 and later
+                // writes) keeps it there: `shape_blocks` rewrites that block when the fill
+                // changes. A second fill block next to it (`SoCo`/`GdFl`/`PtFl`) is something
+                // Photoshop never writes (none of the corpus shapes has one) and made an
+                // unedited re-save differ from the file it came from (#1281). One that an
+                // earlier save left there is dropped: it would go stale once the fill changes.
+                let in_vscg = raw.iter().any(|(k, d)| k == b"vscg" && crate::vector_map::fill_from_vscg(d).is_some());
+                if in_vscg {
+                    raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
+                } else if let Some(f) = &sh.fill {
+                    fill_rule(&mut raw, &mut regenerated, f, None);
                 }
                 let (w, h) = (self.canvas.width(), self.canvas.height());
                 crate::vector_map::shape_blocks(sh, &mut raw, w, h, self.dpi);
