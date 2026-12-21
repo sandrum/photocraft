@@ -19,7 +19,7 @@ photocraft-geom = { workspace = true }
 photocraft-color = { workspace = true }
 craft-cms = { workspace = true }
 # PCTIP codec from craft-libs#1564; kept at the same shared revision as the workspace.
-craft-pcraft-tip = { package = "craft-pcraft-format", git = "https://github.com/sandrum/craft-libs", rev = "a01f086b6f2b1597479c96b844d13ae7f66f951e" }
+craft-pcraft-tip = { package = "craft-pcraft-format", git = "https://github.com/sandrum/craft-libs", rev = "fc3e8569ac6f0983e28db57b1c0bd4471d94b029" }
 photocraft-raster = { workspace = true }
 photocraft-doc = { workspace = true }
 photocraft-ops = { workspace = true }
@@ -34,6 +34,9 @@ web-time = { workspace = true }
 photocraft-paint = { workspace = true }
 photocraft-algo = { workspace = true }
 photocraft-text = { workspace = true }
+# Type › Resolve Missing Fonts… installs missing families through the suite's font store (#7532):
+# its index, the user's download setting and verified installs. Already a dependency of photocraft-text.
+craft-font-manager = { workspace = true }
 photocraft-vector = { workspace = true }
 photocraft-io = { workspace = true }
 craft-xml = { workspace = true }
