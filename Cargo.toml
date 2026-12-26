@@ -12,25 +12,25 @@ rust-version = "1.95"
 [workspace.dependencies]
 # The craft framework through its facade (`craft::ui::…`). The egui `[patch]` below must match
 # `craft::egui_fork::REV` (checked by `cargo xtask ci`).
-craft = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", default-features = false }
-craft-font-catalog = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", default-features = false }
-craft-font-manager = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", default-features = false }
-craft-tracked = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-ui-macros = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", default-features = false }
+craft-font-catalog = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", default-features = false }
+craft-font-manager = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", default-features = false }
+craft-tracked = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-ui-macros = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # Haptic mouse pulses (Windows; a no-op elsewhere).
-craft-haptics = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-haptics = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # internal
 photocraft-geom = { path = "crates/geom" }
 photocraft-color = { path = "crates/color" }
 photocraft-raster = { path = "crates/raster" }
 photocraft-doc = { path = "crates/doc" }
 photocraft-ops = { path = "crates/ops" }
-craft-plist = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-psd = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-photocraft-codecs = { package = "craft-image-codecs", git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-photocraft-formats = { package = "craft-file-formats", git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["raster-codecs", "pdf", "svg", "ora", "kra", "xcf", "pdn", "raw", "psd", "affinity", "pcraft"] }
+craft-plist = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-psd = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+photocraft-codecs = { package = "craft-image-codecs", git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+photocraft-formats = { package = "craft-file-formats", git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["raster-codecs", "pdf", "svg", "ora", "kra", "xcf", "pdn", "raw", "psd", "affinity", "pcraft"] }
 photocraft-raw = { path = "crates/raw" }
-craft-affinity = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-affinity = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 photocraft-compose = { path = "crates/compose" }
 photocraft-gpu = { path = "crates/gpu" }
 photocraft-paint = { path = "crates/paint" }
@@ -45,51 +45,52 @@ photocraft-engine = { path = "crates/engine" }
 photocraft-engine-core = { path = "crates/engine-core" }
 photocraft-engine-paint = { path = "crates/engine-paint" }
 photocraft-engine-vector = { path = "crates/engine-vector" }
+photocraft-ui-base = { path = "crates/ui-base" }
 photocraft-ui-egui = { path = "crates/ui-egui" }
 photocraft-testkit = { path = "crates/testkit" }
 # Pen tablet input on every desktop (craft-libs `craft-tablet`; its `unsafe` platform calls live in craft-appkit,
 # craft-win32 and craft-wayland; `egui` is its egui adapter).
 # At the workspace's one craft-libs rev.
-craft-tablet = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["egui", "wayland", "wintab"] }
+craft-tablet = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["egui", "wayland", "wintab"] }
 photocraft-ipp = { path = "crates/ipp" }
 
 # external
 # ICC colour management: the shared crate (replaces crates/cms; craft-libs#779).
-craft-cms = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-win32 = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-print = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-cms = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-win32 = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-print = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # HEIC/HEIF: the shared decoder (replaces crates/heif; craft-libs#784).
-craft-heif = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-pdf = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["raster", "write-raster"] }
+craft-heif = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-pdf = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["raster", "write-raster"] }
 # EPS reading: a PostScript interpreter that writes what an EPS paints as a one-page PDF.
-craft-ps = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["read"] }
-craft-xml = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-docpath = { version = "0.1.0", git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-jpeg = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-pcraft-format = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-pcraft-bundle = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-zip = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-ora = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-kra = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-xcf = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-pdn = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-ps = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["read"] }
+craft-xml = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-docpath = { version = "0.1.0", git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-jpeg = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-pcraft-format = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-pcraft-bundle = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-zip = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-ora = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-kra = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-xcf = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-pdn = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # Keep the shared embedded-image validation API until the framework revision includes it.
-craft-svg = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["tree-render", "tree-render-system-fonts"] }
-craft-raw = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-tiff = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-svg = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["tree-render", "tree-render-system-fonts"] }
+craft-raw = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-tiff = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # Camera-field EXIF reader/writer, shared prerequisite craft-libs#1563.
-craft-metadata = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-crs = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-develop = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-craft-develop-model = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-metadata = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-crs = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-develop = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+craft-develop-model = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # Interface translations: lookup, fallback, CLDR plurals and language names over the craft-i18n
-# catalogs that `crates/ui-egui/build.rs` embeds from `CRAFT_I18N_DIR` (storytold/craft-i18n, at
+# catalogs that `crates/ui-base/build.rs` embeds from `CRAFT_I18N_DIR` (storytold/craft-i18n, at
 # the commit in `craft-i18n.rev`). Already in the tree through craft.
-craft-i18n = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-i18n = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
-craft-update = { git = "https://github.com/sandrum/craft-libs", version = "=0.1.0", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f", features = ["ui"] }
+craft-update = { git = "https://github.com/sandrum/craft-libs", version = "=0.1.0", rev = "c1230361bb45b7a00d415e55879832240f9f962f", features = ["ui"] }
 # Self-contained nightly profile isolation, launch protocol, and security fence.
-craft-nightly = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+craft-nightly = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 thiserror = "2"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
@@ -188,6 +189,8 @@ debug = "line-tables-only"
 # Measured on CI: Windows build 18.9 -> 15.4 min, test run 10.0 -> 10.5. `cargo run` and
 # `cargo build` use the dev profile and are unaffected.
 [profile.test.package.photocraft-ui-egui]
+opt-level = 0
+[profile.test.package.photocraft-ui-base]
 opt-level = 0
 
 # Test builds compile the engine without optimization. Every test job compiles it, and at 0 its
@@ -362,16 +365,16 @@ opt-level = 3
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 
 [patch.crates-io]
-krilla = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro-interpret = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro-syntax = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro-jbig2 = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro-cmap = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-hayro-postscript = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-linesweeper = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-vello_common = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
-vello_cpu = { git = "https://github.com/sandrum/craft-libs", rev = "b55d710876bdac13b57b13be6f074de48ac49e5f" }
+krilla = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro-interpret = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro-syntax = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro-jbig2 = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro-cmap = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+hayro-postscript = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+linesweeper = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+vello_common = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
+vello_cpu = { git = "https://github.com/sandrum/craft-libs", rev = "c1230361bb45b7a00d415e55879832240f9f962f" }
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
 emath = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
 epaint = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
