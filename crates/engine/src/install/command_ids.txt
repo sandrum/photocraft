@@ -34,6 +34,7 @@ layer.newFillLayer.gradient
 layer.setAdjustment
 layer.setFilterLayer
 layer.replaceAdjustment
+layer.resetAdjustment
 layer.moveTo
 layer.translate
 layer.setPosition
@@ -53,6 +54,8 @@ document.activate
 document.move
 command.list
 document.pixel
+document.before
+document.openBefore
 layer.newAdjustmentLayer.light
 layer.newAdjustmentLayer.brightnessContrast
 image.adjustments.brightnessContrast
@@ -302,6 +305,7 @@ layer.vectorMask.fromPath
 layer.vectorMask.edit
 layer.vectorMask.moveTo
 layer.vectorMask.delete
+layer.vectorMask.apply
 layer.rasterize.vectorMask
 layer.vectorMask.revealAll
 layer.vectorMask.hideAll
@@ -328,6 +332,7 @@ path.mergeShapeComponents
 path.deleteComponents
 path.setOperation
 path.copyComponents
+path.cutAnchors
 path.pasteComponents
 select.quick
 select.object
@@ -455,6 +460,7 @@ paint.smudge
 paint.historyBrush
 paint.artHistoryBrush
 paint.adjustmentBrush
+paint.adjustmentBrush.addLayer
 select.brush
 paint.redEye
 image.imageSize
@@ -483,6 +489,7 @@ select.lasso
 select.magneticLasso
 select.sky
 select.isolateLayers
+view.showActiveLayerOnly
 select.transformSelection
 paint.bucket
 paint.outlineFill
@@ -521,6 +528,7 @@ layer.new.backgroundFromLayer
 file.closeAll
 file.closeOthers
 file.revealInFinder
+file.setContentCredentials
 file.revert
 file.saveACopy
 file.openAs
@@ -600,6 +608,7 @@ type.pasteLoremIpsum
 type.saveDefaultTypeStyles
 type.loadDefaultTypeStyles
 type.resetCharacter
+type.resetParagraph
 type.openType.stylisticSets.set1
 type.openType.stylisticSets.set2
 type.openType.stylisticSets.set3
@@ -640,6 +649,7 @@ type.paragraphStyle.apply
 type.paragraphStyle.redefine
 type.paragraphStyle.clearOverride
 type.paragraphStyle.list
+type.paragraphStyle.load
 edit.checkSpelling
 type.insertText
 type.hitTest
@@ -665,6 +675,7 @@ layer.smartObjects.convertToEmbedded
 layer.smartObjects.embedAllLinked
 layer.smartObjects.convertToLinked
 layer.smartFilter.disableSmartFilters
+layer.smartFilter.addFilterMask
 layer.smartFilter.deleteFilterMask
 layer.smartFilter.disableFilterMask
 layer.smartFilter.blendingOptions
@@ -753,6 +764,7 @@ view.colorSamplers.move
 view.colorSamplers.delete
 view.colorSamplers.clear
 view.colorSamplers.list
+view.colorSamplers.setReadout
 tools.decreaseBrushSize
 tools.increaseBrushSize
 tools.decreaseBrushHardness
